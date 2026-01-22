@@ -1,12 +1,10 @@
 const { createClient } = supabase;
 
-// Initialize Supabase client
 const supabaseClient = createClient(
-  "https://qrsfiwukhbabeinqpqye.supabase.co",
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFyc2Zpd3VraGJhYmVpbnFwcXllIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDg1NDEyODMsImV4cCI6MjA2NDExNzI4M30.5S60Z6dyjiPI0pxIkR9-s9ga4sGx2XcIqrqpshYa8aU"
+  "*",
+  "*"
 );
 
-// Utility function to sanitize HTML
 function sanitizeHTML(str) {
   const div = document.createElement("div");
   div.textContent = str;
@@ -26,10 +24,8 @@ document.addEventListener("DOMContentLoaded", async function () {
       return;
     }
 
-    // Load initial data
     await Promise.all([loadPendingJobs(), loadAcceptedJobs()]);
 
-    // Set up real-time subscriptions
     const pendingChannel = supabaseClient
       .channel("pending_jobs")
       .on(
@@ -164,7 +160,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         if (insertError) throw insertError;
 
-        await declineJob(job.id); // Remove from pending_jobs
+        await declineJob(job.id);
       } catch (error) {
         console.error("Error approving job:", error);
         alert(`Failed to approve job: ${error.message}`);
@@ -281,7 +277,6 @@ document.addEventListener("DOMContentLoaded", async function () {
       }
     }
 
-    // Cleanup subscriptions on page unload
     window.addEventListener("unload", () => {
       supabaseClient.removeChannel(pendingChannel);
       supabaseClient.removeChannel(acceptedChannel);

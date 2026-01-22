@@ -1,13 +1,11 @@
 document.addEventListener("DOMContentLoaded", function () {
-  // Initialize Supabase client
   const { createClient } = supabase;
   const supabaseClient = createClient(
-    "https://qrsfiwukhbabeinqpqye.supabase.co",
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFyc2Zpd3VraGJhYmVpbnFwcXllIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDg1NDEyODMsImV4cCI6MjA2NDExNzI4M30.5S60Z6dyjiPI0pxIkR9-s9ga4sGx2XcIqrqpshYa8aU"
+    "*",
+    "*"
   );
   console.log("Supabase client initialized:", !!supabaseClient);
 
-  // Utility function to sanitize HTML
   function sanitizeHTML(str) {
     const div = document.createElement("div");
     div.textContent = str || "";
@@ -30,10 +28,8 @@ document.addEventListener("DOMContentLoaded", function () {
     return;
   }
 
-  // Load initial jobs
   loadJobs();
 
-  // Job submission form handler
   jobForm.addEventListener("submit", async function (event) {
     event.preventDefault();
     console.log("Form submitted, collecting job data...");
@@ -70,10 +66,8 @@ document.addEventListener("DOMContentLoaded", function () {
         ?.value?.trim(),
     };
 
-    // Log form data for debugging
     console.log("Job data collected:", jobData);
 
-    // Validate all fields
     const missingFields = Object.entries(jobData).filter(
       ([key, value]) => !value
     );
@@ -90,7 +84,6 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    // Additional validation
     if (!/^https?:\/\//.test(jobData.company_website)) {
       console.error("Invalid company website:", jobData.company_website);
       alert("Please enter a valid URL starting with http:// or https://");
@@ -123,7 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
       console.log("Job submitted successfully");
       alert("Job submitted for admin approval.");
       jobForm.reset();
-      loadJobs(); // Manual refresh for immediate feedback
+      loadJobs(); 
     } catch (error) {
       console.error("Unexpected error submitting job:", error);
       alert(`Failed to submit job: ${error.message}`);

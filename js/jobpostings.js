@@ -1,23 +1,19 @@
-// Ensure Supabase is properly imported (e.g., via CDN or module)
-const { createClient } = supabase; // Adjust based on your setup (see notes below)
+const { createClient } = supabase;
 
-// Initialize Supabase client
 const supabaseClient = createClient(
-  "https://qrsfiwukhbabeinqpqye.supabase.co",
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFyc2Zpd3VraGJhYmVpbnFwcXllIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDg1NDEyODMsImV4cCI6MjA2NDExNzI4M30.5S60Z6dyjiPI0pxIkR9-s9ga4sGx2XcIqrqpshYa8aU"
+  "*",
+  "*"
 );
 
-// Utility function to sanitize HTML and prevent XSS
 function sanitizeHTML(str) {
   const div = document.createElement("div");
   div.textContent = str;
   return div.innerHTML;
 }
 
-// Load and display accepted jobs when the page is ready
 document.addEventListener("DOMContentLoaded", async function () {
   try {
-    // Get the DOM element where accepted jobs will be displayed
+   
     const acceptedJobList = document.getElementById("acceptedJobList");
 
     if (!acceptedJobList) {
@@ -26,10 +22,9 @@ document.addEventListener("DOMContentLoaded", async function () {
       return;
     }
 
-    // Load accepted jobs initially
+   
     await loadAcceptedJobs();
 
-    // Set up real-time subscription for updates
     const acceptedChannel = supabaseClient
       .channel("accepted_jobs")
       .on(
@@ -37,12 +32,11 @@ document.addEventListener("DOMContentLoaded", async function () {
         { event: "*", schema: "public", table: "accepted_jobs" },
         (payload) => {
           console.log("Accepted jobs changed:", payload);
-          loadAcceptedJobs(); // Refresh the list on any change
+          loadAcceptedJobs();
         }
       )
       .subscribe();
 
-    // Function to fetch accepted jobs from Supabase
     async function loadAcceptedJobs() {
       try {
         console.log("Fetching accepted jobs from Supabase...");
@@ -55,11 +49,9 @@ document.addEventListener("DOMContentLoaded", async function () {
           throw new Error(`Supabase error: ${error.message}`);
         }
 
-        // Clear the list and display a message if no jobs exist
         acceptedJobList.innerHTML =
           jobs.length === 0 ? "<p>No accepted jobs.</p>" : "";
 
-        // Display each job
         jobs.forEach((job) => displayAcceptedJob(job));
       } catch (error) {
         console.error("Error loading accepted jobs:", error);
@@ -67,9 +59,7 @@ document.addEventListener("DOMContentLoaded", async function () {
       }
     }
 
-    // Function to display a single accepted job
     function displayAcceptedJob(job) {
-      // Skip if the job is already displayed (avoid duplicates)
       if (document.querySelector(`[data-id="${job.id}"]`)) return;
 
       const jobItem = document.createElement("div");
@@ -96,9 +86,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     }
 
-
-
-    // Cleanup subscription when the page unloads
     window.addEventListener("unload", () => {
       supabaseClient.removeChannel(acceptedChannel);
     });
