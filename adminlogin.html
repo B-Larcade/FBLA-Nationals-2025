@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>Admin Login - Kingman Job Board</title>
+    <link
+      rel="stylesheet"
+      href="css/adminlogin.css"
+    />
+    <header>
+      <nav>
+        <div class="logo">
+          <img
+            src="https://cmsv2-assets.apptegy.net/uploads/4520/logo/7234/usd331.png"
+            alt="logo"
+          />
+          <h1>Kingman Kansas</h1>
+        </div>
+        <ul>
+          <li><a href="main.html">Home</a></li>
+          <li><a href="postjobs.html">Post Jobs</a></li>
+          <li><a href="jobpostings.html">Job Postings</a></li>
+          <li><a href="adminlogin.html">Admin</a></li>
+        </ul>
+        <div class="hamburger">
+          <span class="line"></span>
+          <span class="line"></span>
+          <span class="line"></span>
+        </div>
+      </nav>
+      <div class="menubar">
+        <ul>
+          <li><a href="main.html">Home</a></li>
+          <li><a href="postjobs.html">Post Jobs</a></li>
+          <li><a href="jobpostings.html">Job Postings</a></li>
+          <li><a href="adminlogin.html">Admin</a></li>
+        </ul>
+      </div>
+    </header>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Admin Login</h1>
+      <form id="loginForm">
+        <div class="input-group">
+          <label for="username">Username:</label>
+          <input
+            type="text"
+            id="username"
+            required
+          />
+        </div>
+        <div class="input-group">
+          <label for="password">Password:</label>
+          <input
+            type="password"
+            id="password"
+            required
+          />
+        </div>
+        <button type="submit">Login</button>
+        <div id="message"></div>
+      </form>
+    </div>
+    <script src="js/adminlogin.js"></script>
+  </body>
+</html>

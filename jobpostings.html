@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <meta
+      http-equiv="X-UA-Compatible"
+      content="ie=edge"
+    />
+    <link
+      rel="stylesheet"
+      href="css/jobpostings.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <title>Job Postings - Kingman Job Board</title>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">
+          <img
+            src="https://cmsv2-assets.apptegy.net/uploads/4520/logo/7234/usd331.png"
+            alt="logo"
+          />
+          <h1>Kingman Kansas</h1>
+        </div>
+        <ul>
+          <li>
+            <a href="main.html">Home</a>
+          </li>
+          <li>
+            <a href="postjobs.html">Post Jobs</a>
+          </li>
+          <li>
+            <a href="jobpostings.html">Job Postings</a>
+          </li>
+          <li>
+            <a href="adminlogin.html">Admin</a>
+          </li>
+        </ul>
+        <div class="hamburger">
+          <span class="line"></span>
+          <span class="line"></span>
+          <span class="line"></span>
+        </div>
+      </nav>
+      <div class="menubar">
+        <ul>
+          <li>
+            <a href="main.html">Home</a>
+          </li>
+          <li>
+            <a href="postjobs.html">Post Jobs</a>
+          </li>
+          <li>
+            <a href="jobpostings.html">Job Postings</a>
+          </li>
+          <li>
+            <a href="adminlogin.html">Admin</a>
+          </li>
+        </ul>
+      </div>
+    </header>
+    <main>
+      <div class="parent-container-job-list">
+        <div
+          id="acceptedJobList"
+          class="job-list"
+        ></div>
+      </div>
+      <script src="js/jobpostings.js"></script>
+    </main>
+  </body>
+</html>

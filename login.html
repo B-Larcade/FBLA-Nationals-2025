@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Kingman Job Board</title>
+    <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="https://cmsv2-assets.apptegy.net/uploads/4520/logo/7234/usd331.png" alt="logo" />
+                <h1>Kingman Kansas</h1>
+            </div>
+            <ul>
+                <li><a href="main.html">Home</a></li>
+                <li><a href="postjobs.html">Post Jobs</a></li>
+                <li><a href="jobpostings.html">Job Postings</a></li>
+                <li><a href="adminlogin.html">Admin</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="line"></span>
+                <span class="line"></span>
+                <span class="line"></span>
+            </div>
+        </nav>
+        <div class="menubar">
+            <ul>
+                <li><a href="main.html">Home</a></li>
+                <li><a href="postjobs.html">Post Jobs</a></li>
+                <li><a href="jobpostings.html">Job Postings</a></li>
+                <li><a href="adminlogin.html">Admin</a></li>
+            </ul>
+        </div>
+    </header>
+    <main>
+        <div class="login-container">
+            <h2>Sign In</h2>
+            <div id="message"></div>
+            <input type="email" id="emailInput" placeholder="Email" required>
+            <input type="password" id="passwordInput" placeholder="Password" required>
+            <button id="signInBtn">Sign In</button>
+            <div id="message" class="login-message"></div>
+        </div>
+    </main>
+    <!-- Firebase JS SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <!-- Your login logic -->
+    <script src="js/login.js"></script>
+</body>
+</html>

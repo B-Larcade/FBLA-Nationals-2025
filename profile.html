@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <link
+      rel="stylesheet"
+      href="css/profile.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <title>Profile</title>
+  </head>
+  <body>
+    <header>
+      <div
+        id="profile"
+        class="section"
+      >
+        <!-- Add this where you want the email to show -->
+        <p>Email: <span id="profile-email"></span></p>
+      </div>
+      <button id="sign-out-btn">Sign Out</button>
+      <button id="theme-toggle-btn">Toggle Theme</button>
+    </header>
+    <main>
+      <div class="profile-directory">
+        <div class="profile-card section">
+          <h2>👤 Profile Info</h2>
+          <div id="profile-info">
+            <p aria-placeholder="No profile info available."></p>
+          </div>
+        </div>
+        <div class="profile-card section">
+          <h2>📌 Pinned Job</h2>
+          <div id="pinned-job">
+            <p aria-placeholder="No job pinned yet."></p>
+          </div>
+        </div>
+        <div class="profile-card section">
+          <h2>⬆️ Upload Job File</h2>
+          <input
+            type="file"
+            id="file-input"
+          />
+          <button onclick="uploadFile()">Upload File</button>
+        </div>
+        <div class="profile-card section">
+          <h2>📂 Your Files</h2>
+          <ul id="file-list">
+            <p>Loading files...</p>
+          </ul>
+        </div>
+      </div>
+    </main>
+    <footer>&copy; 2025 Kingman Job Board. All Rights Reserved.</footer>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script
+      type="module"
+      src="js/profile.js"
+    ></script>
+  </body>
+</html>

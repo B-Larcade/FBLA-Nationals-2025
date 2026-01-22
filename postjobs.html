@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=2.0">
+    <title>Post Jobs - Kingman Job Board</title>
+    <link rel="stylesheet" href="css/postjobs.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">
+          <img
+            src="https://cmsv2-assets.apptegy.net/uploads/4520/logo/7234/usd331.png"
+            alt="logo"
+          />
+          <h1>Kingman Kansas</h1>
+        </div>
+        <ul>
+          <li>
+            <a href="main.html">Home</a>
+          </li>
+          <li>
+            <a href="postjobs.html">Post Jobs</a>
+          </li>
+          <li>
+            <a href="jobpostings.html">Job Postings</a>
+          </li>
+          <li>
+            <a href="adminlogin.html">Admin</a>
+          </li>
+        </ul>
+        <div class="hamburger">
+          <span class="line"></span>
+          <span class="line"></span>
+          <span class="line"></span>
+        </div>
+      </nav>
+      <div class="menubar">
+        <ul>
+          <li>
+            <a href="main.html">Home</a>
+          </li>
+          <li>
+            <a href="postjobs.html">Post Jobs</a>
+          </li>
+          <li>
+            <a href="jobpostings.html">Job Postings</a>
+          </li>
+          <li>
+            <a href="adminlogin.html">Admin</a>
+          </li>
+        </ul>
+      </div>
+    </header>
+    <main>
+      <div class="container">
+        <form id="jobForm">
+          <label for="title">Job Title</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            placeholder="Job Title..."
+            required
+          />
+          <label for="job_description">Job Description</label>
+          <textarea
+            id="job_description"
+            name="job_description"
+            placeholder="Job Description..."
+            required
+          ></textarea>
+          <label for="age_requirement">Age Requirement</label>
+          <input
+            type="text"
+            id="age_requirement"
+            name="age_requirement"
+            placeholder="Age Required to Work..."
+            required
+          />
+          <label for="job_type">Job Type</label>
+          <select
+            id="job_type"
+            name="job_type"
+            required
+          >
+            <option value="part-time">Part-time</option>
+            <option value="contract">Contract</option>
+            <option value="internship">Internship</option>
+            <option value="freelance">Freelance</option>
+          </select>
+          <label for="location">Location</label>
+          <input
+            type="text"
+            id="location"
+            name="location"
+            placeholder="Street address and City"
+            required
+          />
+          <label for="salary_range">Pay Range</label>
+          <input
+            type="text"
+            id="salary_range"
+            name="salary_range"
+            placeholder="e.g., $50,000 - $70,000, $12 Hourly"
+            required
+          />
+          <label for="education_level">Grade Level</label>
+          <input
+            type="text"
+            id="education_level"
+            name="education_level"
+            placeholder="Required Grade..."
+            required
+          />
+          <label for="experience">Experience (Years)</label>
+          <input
+            type="number"
+            id="experience"
+            name="experience"
+            min="0"
+            placeholder="Years of experience..."
+            required
+          />
+          <label for="skills">Skills</label>
+          <textarea
+            id="skills"
+            name="skills"
+            placeholder="Required skills..."
+            required
+          ></textarea>
+          <label for="company_name">Company Name</label>
+          <input
+            type="text"
+            id="company_name"
+            name="company_name"
+            placeholder="Company Name..."
+            required
+          />
+          <label for="company_description">Company Description</label>
+          <textarea
+            id="company_description"
+            name="company_description"
+            placeholder="Brief company description..."
+            required
+          ></textarea>
+          <label for="company_website">Company Website</label>
+          <input
+            type="url"
+            id="company_website"
+            name="company_website"
+            placeholder="Company Website URL..."
+            required
+          />
+          <label for="contact_information">Contact Information</label>
+          <input
+            type="text"
+            id="contact_information"
+            name="contact_information"
+            placeholder="Email or phone number..."
+            required
+          />
+          <label for="application_process">How to Apply</label>
+          <textarea
+            id="application_process"
+            name="application_process"
+            placeholder="Application instructions..."
+            required
+          ></textarea>
+          <label for="application_deadline">Application Deadline</label>
+          <input
+            type="date"
+            id="application_deadline"
+            name="application_deadline"
+            required
+          />
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+    </main>
+    <section
+      id="jobList"
+      class="job-list"
+    ></section>
+    <script src="js/postjobs.js"></script>
+  </body>
+</html>

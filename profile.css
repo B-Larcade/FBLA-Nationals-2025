@@ -1,0 +1,172 @@
+* {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "palt";
+    text-align: left;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+html {
+    scroll-behavior: smooth;
+}
+h2 {
+    margin-bottom: 12px;
+    font-size: clamp(.5rem, 2vw, 1.5rem);
+    font-weight: 600;
+    display: flex;
+    justify-self: center;
+}
+
+button{
+    width: 80px;
+    padding: 10px;
+    margin-top: 10px;
+    background: #0078d7;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: .5rem;
+    cursor: pointer;
+    transition: 0.5s;
+}
+button:not(#sign-out-btn) {
+        display: flex;
+    justify-self: center;
+}
+button:hover {
+    background: #005bb5;
+    scale: 1.02;
+}
+
+body {
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+    background-size: cover;
+    background-repeat: no-repeat;
+    font-family: Arial, sans-serif;
+    display: grid;
+    grid-template-rows: auto 1fr auto; /* header, main, footer */
+    grid-template-columns: 1fr minmax(300px, 800px) 1fr; /* side, center, side */
+    grid-template-areas:
+        "header header header"
+        ". main ."
+        "footer footer footer";
+    min-height: 100vh;
+}
+
+header {
+    grid-area: header;
+    background-color: rgb(255, 255, 255);
+}
+
+
+
+footer {
+    grid-area: footer;
+    background-color: hsl(0, 0%, 100%);
+}
+
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #f0f0f0;
+    grid-area: main;
+    border-radius: 8px;
+    padding: 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    margin: 32px 0;
+}
+
+.section {
+    width: clamp(20%, 50%, 100%);
+    margin: 0 auto;
+    padding: 16px;
+    background-color: white;
+    opacity: 0.9;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+#profile {
+    font-size: clamp(.5rem, 2vw, 1.5rem);
+    display: flex;
+    flex-direction: column;
+    align-self: end;
+    align-items: center;
+    gap: 16px;
+}
+
+/* ...existing code... */
+
+.profile-directory {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 0;
+}
+
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 24px;
+    min-height: 180px;
+}
+
+.profile-card h2 {
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#profile-info p {
+    margin: 4px 0;
+    font-size: 1rem;
+}
+
+/* Light Theme (default) */
+body {
+  background-color: #f0f0f0;
+  color: #222;
+}
+
+/* Dark Theme */
+body.dark-theme {
+  background-color: #181818;
+  color: #f0f0f0;
+}
+
+body.dark-theme .profile-card,
+body.dark-theme .section {
+  background: #232323;
+  color: #f0f0f0;
+}
+
+body.dark-theme header,
+body.dark-theme footer {
+  background: #222;
+  color: #f0f0f0;
+}
+
+body.dark-theme input,
+body.dark-theme button {
+  background: #333;
+  color: #f0f0f0;
+  border-color: #444;
+}
